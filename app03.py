@@ -24,11 +24,20 @@ def main() :
     
     # 5. 윤곽선 그리기
     result = original.copy()
+    # cv2.drawContours(result,contours, -1, (0, 255, 0), 3)
     
     for cnt in contours:
-        area=cv2.contourArea(cnt)
-        if area < 3000:
+        epsidlon =0.02*cv2.arcLength(cnt,True)
+        approx=cv2.approxPolyDP(cnt,epsidlon,True)
+        vertices=len(approx)
+        if vertices>4 :
             continue
+        # else:
+        #    for point in approx:
+        #       x=point[0][0]
+        #       y=point[0][1]
+        #       cv2.circle(result,(x,y),5,(255,0,255),-1)
+        #       continue
         cv2.drawContours(result, [cnt], -1, (0, 255, 0), 3)
     
     # 6. 결과 출력
